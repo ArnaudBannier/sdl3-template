@@ -16,12 +16,6 @@ typedef struct PlayerInput
     float triggerL;
     float triggerR;
 
-    bool shootDown;
-    bool boostDown;
-    bool shootPressed;
-    bool rocketPressed;
-    bool gunPressed;
-
     bool validatePressed;
     bool cancelPressed;
     bool pausePressed;

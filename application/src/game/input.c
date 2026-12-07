@@ -157,10 +157,6 @@ void Input_beforeEventLoop(Input* self)
         PlayerInput* playerInput = &(self->players[i]);
         AxisData_resetPressed(&(playerInput->axisLeftData));
 
-        playerInput->shootPressed = false;
-        playerInput->rocketPressed = false;
-        playerInput->gunPressed = false;
-
         playerInput->validatePressed = false;
         playerInput->cancelPressed = false;
         playerInput->pausePressed = false;
@@ -212,16 +208,10 @@ void Input_processControllerButtonDown(Input* self, PlayerInput* playerInput, in
     switch (button)
     {
     case SDL_GAMEPAD_BUTTON_SOUTH:
-        playerInput->shootPressed = true;
-        playerInput->shootDown = true;
         playerInput->validatePressed = true;
         break;
     case SDL_GAMEPAD_BUTTON_WEST:
         playerInput->cancelPressed = true;
-        playerInput->gunPressed = true;
-        break;
-    case SDL_GAMEPAD_BUTTON_EAST:
-        playerInput->rocketPressed = true;
         break;
     case SDL_GAMEPAD_BUTTON_START:
         playerInput->pausePressed = true;
@@ -247,9 +237,6 @@ void Input_processControllerButtonUp(Input* self, PlayerInput* playerInput, int 
     AxisData* axisLeftData = &(playerInput->axisLeftData);
     switch (button)
     {
-    case SDL_GAMEPAD_BUTTON_SOUTH:
-        playerInput->shootDown = false;
-        break;
     case SDL_GAMEPAD_BUTTON_DPAD_UP:
         AxisData_setDirectionUp(axisLeftData, false);
         break;
@@ -325,23 +312,8 @@ void Input_processKeyDown(Input* self, PlayerInput* playerInput, bool repeat, in
     case SDL_SCANCODE_RIGHT:
         AxisData_setDirectionRight(axisLeftData, true);
         break;
-    case SDL_SCANCODE_LCTRL:
-        PlayerInput_setTriggerL(playerInput, TRIGGER_MAX_VALUE);
-        break;
-    case SDL_SCANCODE_LALT:
-        PlayerInput_setTriggerR(playerInput, TRIGGER_MAX_VALUE);
-        break;
     case SDL_SCANCODE_SPACE:
-        PlayerInput_setTriggerR(playerInput, TRIGGER_MAX_VALUE);
         playerInput->validatePressed = true;
-        playerInput->shootPressed = true;
-        playerInput->shootDown = true;
-        break;
-    case SDL_SCANCODE_Z:
-        playerInput->rocketPressed = true;
-        break;
-    case SDL_SCANCODE_X:
-        playerInput->gunPressed = true;
         break;
     case SDL_SCANCODE_RETURN:
         playerInput->pausePressed = true;
@@ -371,16 +343,6 @@ void Input_processKeyUp(Input* self, PlayerInput* playerInput, bool repeat, int 
         break;
     case SDL_SCANCODE_RIGHT:
         AxisData_setDirectionRight(axisLeftData, false);
-        break;
-    case SDL_SCANCODE_LCTRL:
-        PlayerInput_setTriggerL(playerInput, 0);
-        break;
-    case SDL_SCANCODE_LALT:
-        PlayerInput_setTriggerR(playerInput, 0);
-        break;
-    case SDL_SCANCODE_SPACE:
-        PlayerInput_setTriggerR(playerInput, 0);
-        playerInput->shootDown = false;
         break;
     default: break;
     }
